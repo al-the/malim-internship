@@ -1,7 +1,10 @@
 import { Resend } from "resend";
 import type { Intern } from "./types";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+function getResend() {
+  return new Resend(process.env.RESEND_API_KEY || "re_placeholder");
+}
+
 const FROM = process.env.RESEND_FROM || "internship@malim.my";
 const REPLY_TO = "hello@malim.my";
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://virtual-internship.malim.my";
@@ -62,7 +65,7 @@ export async function sendInviteEmail(intern: Intern): Promise<void> {
     </p>
   `);
 
-  await resend.emails.send({
+  await getResend().emails.send({
     from: FROM,
     to: intern.email,
     replyTo: REPLY_TO,
@@ -92,7 +95,7 @@ export async function sendReportTitleNotification(intern: Intern): Promise<void>
     </a>
   `);
 
-  await resend.emails.send({
+  await getResend().emails.send({
     from: FROM,
     to: adminEmail,
     subject: `Report title submitted — ${intern.fullName} — ${intern.reportTitle}`,
@@ -120,7 +123,7 @@ export async function sendReportApprovedEmail(intern: Intern): Promise<void> {
     </a>
   `);
 
-  await resend.emails.send({
+  await getResend().emails.send({
     from: FROM,
     to: intern.email,
     replyTo: REPLY_TO,
@@ -148,7 +151,7 @@ export async function sendReportRejectedEmail(intern: Intern, feedback: string):
     </a>
   `);
 
-  await resend.emails.send({
+  await getResend().emails.send({
     from: FROM,
     to: intern.email,
     replyTo: REPLY_TO,
@@ -179,7 +182,7 @@ export async function sendWeeklyFeedbackEmail(
     </a>
   `);
 
-  await resend.emails.send({
+  await getResend().emails.send({
     from: FROM,
     to: internEmail,
     replyTo: REPLY_TO,
@@ -207,7 +210,7 @@ export async function sendDatabankApprovedEmail(intern: Intern): Promise<void> {
     </a>
   `);
 
-  await resend.emails.send({
+  await getResend().emails.send({
     from: FROM,
     to: intern.email,
     replyTo: REPLY_TO,
@@ -235,7 +238,7 @@ export async function sendOnboardingNotification(intern: Intern): Promise<void> 
     </a>
   `);
 
-  await resend.emails.send({
+  await getResend().emails.send({
     from: FROM,
     to: adminEmail,
     subject: `New internship application — ${intern.fullName}`,
